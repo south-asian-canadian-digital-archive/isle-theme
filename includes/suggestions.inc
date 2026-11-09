@@ -78,11 +78,17 @@ function sacda_theme_suggestions_menu_alter(array &$suggestions, array $variable
  * Implements hook_theme_suggestions_HOOK_alter() for node templates.
  */
 function sacda_theme_suggestions_node_alter(array &$suggestions, array $variables): void {
-  // Collections are archival components at the Collection level.
+  // The archival level, not the bundle, picks the template: Collection-level
+  // nodes render as collections, other levels (fonds, series, file...) as
+  // archival components. Works for islandora_object and the legacy bundle.
   $node = $variables['elements']['#node'] ?? NULL;
-  if ($node && $node->bundle() === 'archival_component'
-    && $node->get('field_archival_level')->entity?->label() === 'Collection') {
+  $level = ($node && $node->hasField('field_archival_level'))
+    ? $node->get('field_archival_level')->entity?->label() : NULL;
+  if ($level === 'Collection') {
     $suggestions[] = 'node__collection';
+  }
+  elseif ($level && $node->bundle() !== 'archival_component') {
+    $suggestions[] = 'node__archival_component';
   }
   if (isset($variables['view']) && $variables['view'] instanceof \Drupal\views\ViewExecutable) {
     $suggestions[] = 'node__view__' . $variables['view']->id();

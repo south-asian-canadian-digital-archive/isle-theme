@@ -694,3 +694,18 @@ function sacda_preprocess_mirador(array &$variables): void {
     $viewer['windows'][$i]['thumbnailNavigationPosition'] = 'far-right';
   }
 }
+
+/**
+ * Implements hook_preprocess_field().
+ *
+ * field_identifier is one field, but its label depends on what the node is:
+ * collectionIdentifier for Collection-level nodes, accessIdentifier otherwise.
+ */
+function sacda_preprocess_field(array &$variables): void {
+  if ($variables['field_name'] !== 'field_identifier' || $variables['entity_type'] !== 'node') {
+    return;
+  }
+  $node = $variables['element']['#object'];
+  $level = $node->hasField('field_archival_level') ? $node->get('field_archival_level')->entity?->label() : NULL;
+  $variables['label'] = $level === 'Collection' ? 'collectionIdentifier' : 'accessIdentifier';
+}
