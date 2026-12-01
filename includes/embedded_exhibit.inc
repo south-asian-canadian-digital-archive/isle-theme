@@ -46,12 +46,20 @@ function _sacda_embedded_exhibit_preprocess_page(array &$variables): void {
 }
 
 /**
- * Hides the author line on the node a page shows as an embedded exhibit.
+ * Shows only the exhibit on the node a page shows as an embedded exhibit.
+ *
+ * The thumbnail, description and other fields are for listings and link
+ * previews; the exhibit renders its own content. The author line goes too.
  */
 function _sacda_embedded_exhibit_preprocess_node(array &$variables): void {
   $node = $variables['node'] ?? NULL;
   $page_node = _sacda_embedded_exhibit_node();
   if ($node && $page_node && $node->id() === $page_node->id() && ($variables['view_mode'] ?? '') === 'full') {
     $variables['display_submitted'] = FALSE;
+    foreach ($variables['content'] ?? [] as $key => $element) {
+      if (is_string($key) && !str_starts_with($key, '#') && is_array($element) && ($element['#field_type'] ?? NULL) !== 'embedded_exhibit') {
+        $variables['content'][$key]['#access'] = FALSE;
+      }
+    }
   }
 }
