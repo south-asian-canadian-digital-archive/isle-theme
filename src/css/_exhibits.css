@@ -60,3 +60,12 @@
     padding: 60px;
   }
 }
+
+/* Pages that show an embedded exhibit: keep the breadcrumb tight so the exhibit starts sooner. */
+.main-content:has(.embedded-exhibit-page) .region-highlighted {
+    @apply mb-0;
+}
+
+.main-content:has(.embedded-exhibit-page) .breadcrumb_wrapper {
+    @apply my-3;
+}

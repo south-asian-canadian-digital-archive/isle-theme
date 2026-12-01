@@ -22,6 +22,7 @@ require_once __DIR__ . '/includes/info_pages.inc';
 require_once __DIR__ . '/includes/pdf_preview.inc';
 require_once __DIR__ . '/includes/media_download.inc';
 require_once __DIR__ . '/includes/animated_gif.inc';
+require_once __DIR__ . '/includes/embedded_exhibit.inc';
 
 /**
  * Implements hook_form_system_theme_settings_alter().
@@ -81,6 +82,7 @@ function sacda_preprocess_page(array &$variables): void {
   _sacda_preprocess_featured_exhibits($variables);
   _sacda_preprocess_featured_collections($variables);
   _sacda_preprocess_front_themes($variables);
+  _sacda_embedded_exhibit_preprocess_page($variables);
 
   // Recreate the original newsletter's Mailchimp-driven issue cards without
   // exposing the private API key used by the retired Pawtucket theme.
@@ -558,7 +560,7 @@ function sacda_preprocess_region(&$variables) {
     // squeezed the team/media grids well inside the band widths around them.
     $path = \Drupal::service('path.current')->getPath();
     $alias = \Drupal::service('path_alias.manager')->getAliasByPath($path);
-    $variables['self_widthed_content'] = str_starts_with($alias, '/about') || $variables['route_name'] === 'view.taxonomy_term.page_1';
+    $variables['self_widthed_content'] = str_starts_with($alias, '/about') || $variables['route_name'] === 'view.taxonomy_term.page_1' || _sacda_embedded_exhibit_node();
   }
 
   // "Clear all" for the facet sidebar: the current page without any facet

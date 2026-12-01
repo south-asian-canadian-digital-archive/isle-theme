@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Page template for nodes that show an embedded exhibit.
+ * The exhibit sets its own width and spacing: no intro, no padding here.
+ */
+#}
+{% extends '@sacda/page/page.html.twig' %}
+
+{% block content %}
+	<main role="main" class="embedded-exhibit-page">
+		{{ page.content }}
+	</main>
+{% endblock %}

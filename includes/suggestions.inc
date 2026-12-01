@@ -39,6 +39,12 @@ function sacda_theme_suggestions_page_alter(array &$suggestions, array $variable
       $suggestions[] = $suggestion;
     }
   }
+
+  // Last, so it outranks the alias suggestions: /exhibits/foo would
+  // otherwise get page__exhibits, the template of the /exhibits listing.
+  if (_sacda_embedded_exhibit_node()) {
+    $suggestions[] = 'page__embedded_exhibit';
+  }
 }
 
 /**
